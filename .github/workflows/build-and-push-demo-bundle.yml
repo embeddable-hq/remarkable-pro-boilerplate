@@ -19,9 +19,11 @@ on:
           - US
           - EU
 
+# Repositories created from this template inherit this file; without the repository check
+# their first commit would try to push to Embeddable's demo workspaces and fail
 jobs:
   dev:
-    if: github.event_name == 'push' || inputs.environment == 'dev'
+    if: github.repository == 'embeddable-hq/remarkable-pro-boilerplate' && (github.event_name == 'push' || inputs.environment == 'dev')
     uses: ./.github/workflows/push-to-workspace.yml
     with:
       config-patch: |
@@ -31,13 +33,13 @@ jobs:
       api-key: ${{ secrets.EMBEDDABLE_API_KEY_DEV }}
 
   US:
-    if: github.event_name == 'push' || inputs.environment == 'US'
+    if: github.repository == 'embeddable-hq/remarkable-pro-boilerplate' && (github.event_name == 'push' || inputs.environment == 'US')
     uses: ./.github/workflows/push-to-workspace.yml
     secrets:
       api-key: ${{ secrets.EMBEDDABLE_API_KEY_US }}
 
   EU:
-    if: github.event_name == 'push' || inputs.environment == 'EU'
+    if: github.repository == 'embeddable-hq/remarkable-pro-boilerplate' && (github.event_name == 'push' || inputs.environment == 'EU')
     uses: ./.github/workflows/push-to-workspace.yml
     with:
       config-patch: sed -i 's/"US"/"EU"/' embeddable.config.ts
