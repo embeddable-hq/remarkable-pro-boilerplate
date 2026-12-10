@@ -12,6 +12,8 @@ on:
 jobs:
   npm-audit:
     name: npm audit
+    # Repositories created from this template would run this weekly without the Slack webhook it reports to
+    if: github.repository == 'embeddable-hq/remarkable-pro-boilerplate'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
