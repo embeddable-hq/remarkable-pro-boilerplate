@@ -8,7 +8,7 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "ct": "tsconfig --noEmit",
+    "ct": "tsc --noEmit",
     "dev": "cross-env NODE_OPTIONS='--max-old-space-size=4096' embeddable dev --events-file=.embeddable-dev-logs/dev.events.ndjson --log-file .embeddable-dev-logs/dev.log",
     "embeddable:build": "embeddable build",
     "embeddable:dev": "cross-env NODE_OPTIONS='--max-old-space-size=4096' embeddable dev --events-file=.embeddable-dev-logs/dev.events.ndjson --log-file .embeddable-dev-logs/dev.log",
