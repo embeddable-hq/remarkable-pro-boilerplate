@@ -38,7 +38,7 @@ npm run dev          # Vite on :5210 + build-status API on :5211
 
 ```bash
 npm run embeddable:build   # repo root; the authoritative push gate
-npx tsc --noEmit           # the boilerplate's `ct` script has a tsconfig typo — call tsc directly
+npm run ct                 # tsc --noEmit
 ```
 
 **Visual / UX** correctness — layout, resize behaviour, theming, whether the inputs feel right — is verified by the **user** in the live sandbox. Once the build is green, start it and hand off (next section):
